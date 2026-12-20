@@ -3588,6 +3588,16 @@ _Layout superseded by B-373 (T-321h: panel width, dim, row sizes, description li
 - Test steps: 1. Live TV, pick "All channels". 2. Right, then Down 19 times. 3. Left, then Right: the same channel is focused. 4. Left, Down to another category, Up back, Right: the same channel again. 5. A category never entered: Right focuses its first channel. 6. B-001 and the Left-key category memory (Left goes back to the chosen category) still work.
 - Status: steps 1 to 4 emulator tested 2026-12-20 with the replica mock; **not device tested**. JVM test `LiveChanReturnLogicTest` run and green.
 
+### B-411 Recommendations on the Android TV home screen (T-362)
+
+- Expected: off by default, no channel is written. With Settings > General > "Recommendations on the TV home screen" on, Discover on and a working TMDB key, the recommendations page of the TV home screen shows a row "Recommended for you" with up to 8 Discover picks of the active profile (ranked as "Surprise me", any length, movies and series, one seed per day so the row stays the same during a day). Selecting a card opens the title's page, it does not start playback. Switch off, Discover off, no key or no playlist: the channel and its cards are removed. Another profile: the cards of the previous profile are removed. A pick never counts as shown in Discover.
+- Marker: `fun publish(c: Context)` in `app/src/main/java/com/ipvio/stream/PreviewRow.kt`
+- Marker: `PreviewRow.publish(this)` in `app/src/main/java/com/ipvio/stream/MainActivity.kt`
+- Marker: `LaunchedEffect(PreviewRow.request)` in `app/src/main/java/com/ipvio/stream/MainActivity.kt`
+- Marker: `General.setRecommendRow(ctx, it); PreviewRow.publish(ctx)` in `app/src/main/java/com/ipvio/stream/SettingsHub.kt`
+- Test steps: 1. Discover on with a TMDB key; open Discover once so the pool exists. 2. Switch on, leave the app with Home and wait a minute: the launcher's recommendations page has the row. 3. Select a card: the title's page opens. 4. Switch Discover off or the new switch off: the row goes. 5. Switch profile: the other profile's picks only. 6. Fire TV and phone: the switch is not shown.
+- Status: tried on an Android TV 11 device with a third-party launcher 2026-12-21: the row appeared with Discover picks and selecting a card opened the title's page (movies and series). Google TV, Fire TV and other launchers **not tried**. JVM tests `PreviewRowLogicTest`.
+
 ### B-410 "Continue watching" on the Android TV home screen (T-361, #285)
 
 - Expected: off by default, no card is written. With Settings > General > "Continue watching on the TV home screen" on, the Watch Next row of the TV home screen holds the started movies and series of the active profile, the same entries as the in-app "Continue watching" row (adult titles left out when parental control keeps them off the home pages). Selecting a card resumes that movie or episode at the saved position, with the app closed or still open in the background (also when the launcher replaces the flags of the card intent). Switching off removes the cards. A card the viewer removed on the home screen does not come back until the title is watched again. An old card intent from Recents does not start playback.

@@ -1,3 +1,9 @@
+## UPDATE 2026-12-21 - T-362 Discover picks on the TV home screen (branch feat/T-362-tv-recommendations, on top of T-361)
+
+- Done: new switch "Recommendations on the TV home screen" (off by default) that writes the Discover picks as a preview channel; `docs/tasks/T-362-tv-recommendations.md`. Tried on an Android TV 11 device with a third-party launcher.
+- Open: pull request after T-361 is merged (it is built on that branch).
+- Next free: T-363, B-412, TESTING T228.
+
 ## UPDATE 2026-12-21 - T-361 Watch Next, issue #285 (branch feat/T-361-watch-next, from origin/dev 5c095492)
 
 - Done: "Continue watching" on the Android TV home screen, new switch, off by default; startup crash in `Xmltv` fixed; `MainActivity` is `singleTop` so a card reaches a running app. Details and changed files: `docs/tasks/T-361-watch-next.md`.

@@ -7,7 +7,7 @@
   check-release-notes no errors. Android Lint not run. Nothing device tested.
 - Build machine only: JDK 25 (Gradle daemon toolchain), heap 6 GB for `assembleBench` (2 GB in `gradle.properties` ran out of
   memory in `compileBenchKotlin`), a Maven Central mirror because of HTTP 429. No project file changed for this.
-- Pre-release check: 33 errors, 49 warnings. 32 translation errors are words that are the same in the target language; the secret
+- Pre-release check: 33 errors, 48 warnings. 32 translation errors are words that are the same in the target language; the secret
   hit is a diagnostic text in `StalkerLink.kt` and prose in `docs/audit/stage-3-stored-data.md`. Judged false positives, the
   maintainer decides.
 - Known, not changed: German text in `docs/redesign/` and other documents already on `dev` (CLAUDE.md section 4); no in-app

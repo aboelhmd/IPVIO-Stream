@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.6 (versionCode 25)
+
+The version after 1.5.8 is 1.6; there is no 1.5.9.
+
+- Release: `versionCode` 25, `versionName` 1.6.
+- Profiles (T-367, B-416): listed under 1.5.8 below, but not part of the published 1.5.8; it is first released in 1.6. A profile
+  switch shows that profile's own home rows while the stored list is read again in the background.
+- Internal (dependency updates): WireGuard tunnel library 1.0.20260102 (before: 1.0.20230706) and a newer JSON library for the
+  unit tests. Not device tested with a real VPN.
+- Task IDs of entries below that do not name one: T-614 to T-619, T-621 to T-623 and T-625. Internal only: T-512 and T-611
+  (test tools), T-523 (plan, nothing built), T-629 (partial work, reverted and replaced by T-633).
 - Phone remote: scanning the QR code is no longer enough on its own. The first time, the phone asks for the code shown on the TV; it
   then keeps it until the app on the TV is started again (T-655, B-156). Not device tested.
 - Phone remote: "API keys" now opens the API keys page on the TV too, and the phone does not ask for the code again. Fixed: the code

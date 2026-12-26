@@ -1,3 +1,20 @@
+## UPDATE 2026-12-26 - release 1.6 prepared, branch `claude/release-1.6` (from `dev` ac1244da)
+
+- `versionName` 1.6, `versionCode` 25, CHANGELOG `## 1.6`, `docs/release-notes/v1.6.md` (highlights 269 of 300 characters).
+  T-367 is listed under 1.5.8 but was not in the published 1.5.8; it is noted under 1.6. Row T-478 added to `docs/WEBSITE.md`.
+- Run here: `testDebugUnitTest` 4,842 tests, 0 failed, 3 skipped; `assembleDebug` and `assembleBench` succeeded (local key, not the
+  release key). behaviour-check 2362 markers, 0 missing; ui-check, focus-check, untranslated-check and protected-check clean;
+  check-release-notes no errors. Android Lint not run. Nothing device tested.
+- Build machine only: JDK 25 (Gradle daemon toolchain), heap 6 GB for `assembleBench` (2 GB in `gradle.properties` ran out of
+  memory in `compileBenchKotlin`), a Maven Central mirror because of HTTP 429. No project file changed for this.
+- Pre-release check: 33 errors, 49 warnings. 32 translation errors are words that are the same in the target language; the secret
+  hit is a diagnostic text in `StalkerLink.kt` and prose in `docs/audit/stage-3-stored-data.md`. Judged false positives, the
+  maintainer decides.
+- Known, not changed: German text in `docs/redesign/` and other documents already on `dev` (CLAUDE.md section 4); no in-app
+  "What's new" popup entry since 1.5.1.
+- Website: 52 open rows, `gh-pages` not published.
+- Next: maintainer's okay, then the parent session opens the pull requests `claude/release-1.6` into `dev`, then `dev` into `main`.
+
 ## UPDATE 2026-12-26 - T-655 phone remote "API keys", branch `claude/t655-remote-api-keys` (release 1.6)
 
 - The TV opens its API keys page, the phone keeps its code, one code while the remote runs. B-980, TESTING T530, task file

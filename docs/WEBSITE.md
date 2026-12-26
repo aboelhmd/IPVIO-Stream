@@ -80,5 +80,6 @@ A bug fix needs a row only when a page describes the old behaviour or a workarou
 | T-647 | guide pages about the Sports Hub (page names not checked) | More competitions from TheSportsDB and CFL (boxing, wrestling, MotoGP, darts, rugby and more), off until switched on; no live minute from TheSportsDB; abbreviations instead of crests for TheSportsDB (T-654) |
 | T-628 | `add-playlist`, `channel-not-playing`, `backup-transfer` | A playlist can have its own identifier (User-Agent): "Advanced" when adding, or "Edit playlist"; for providers that accept only a certain one |
 | T-642, T-643 | guide pages that tell about trailers (page names not checked) | Trailers are off for new installs; on Home a long OK on a title opens a menu with "Trailer" |
+| T-478 | guide pages about downloads (page names not checked) | "Delete automatically" (14, 30 or 90 days) now really deletes finished downloads, also for a choice made before 1.6; downloads never played count from the first start after the update |
 
 The list was started on 2026-12-23 from the CHANGELOG since 1.5.8. The page texts were searched for these topics, not read line by line. Only the English source was searched.

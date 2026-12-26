@@ -1,3 +1,9 @@
+## UPDATE 2026-12-26 - T-660 4K TV with Full HD menus (branch fix/4k-panel-on-1080p-tv, from dev)
+
+- `docs/tasks/T-660-4k-panel-full-hd-menus.md`, B-988, TESTING T539. Unit tests and debug build passed; 1080p emulator unchanged.
+- Open: test on a 4K TV (can the app read `sys.display-size`, does 4K play), maintainer approval for the visible effect.
+- Next free: T-661, B-989, TESTING T540.
+
 ## UPDATE 2026-12-26 - release 1.6 prepared, branch `claude/release-1.6` (from `dev` ac1244da)
 
 - `versionName` 1.6, `versionCode` 25, CHANGELOG `## 1.6`, `docs/release-notes/v1.6.md` (highlights 269 of 300 characters).

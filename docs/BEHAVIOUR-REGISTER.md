@@ -6792,3 +6792,11 @@ B-601: its sentence "Queued downloads still go on after a restart of the app" is
 - Marker: `SettingsTabs(SettingsTabLogic.LIVE, "live")` in `app/src/main/java/com/ipvio/stream/SettingsHub.kt`
 - Test steps (**not device tested**): see `docs/tasks/T-656-settings-tabs.md`.
 - Status: JVM tests `SettingsTabLogicTest`, `DictT656Test`; **not device tested**.
+
+### B-988 Player: a 4K TV with Full HD menus counts as a 4K screen (T-660)
+
+- Expected: on a TV whose display modes end at 1080p but whose system states a 4K panel, "This device:" (Settings > Player > Source & quality) says "4K screen", and with a 4K decoder "Automatic (suits this device)" starts the 4K source of a movie. Phones, tablets and Full HD TVs behave as before.
+- Marker: `listOf("vendor.display-size", "sys.display-size")` in `app/src/main/java/com/ipvio/stream/Playback.kt`
+- Marker: `QualityLogic.screenHeight(modes, tv, panel)` in `app/src/main/java/com/ipvio/stream/Playback.kt`
+- Test steps (4K TV): 1. Settings > Player > Source & quality: the line "This device:" says "4K screen". 2. Play a movie that has a 4K and another source: no notice at the start, the stream info shows 4K.
+- Status: JVM tests `PlaybackLogicTest`; **not device tested**.
